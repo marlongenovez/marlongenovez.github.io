@@ -72,12 +72,13 @@ body:has(#pod:not([hidden])) #side{right:330px}
 @media(max-width:800px){#side{right:8px;top:36%;font-size:1.5rem}body:has(#pod:not([hidden])) #side{display:none}nav{width:100%;justify-content:center;flex-wrap:wrap}nav .pill{padding:6px 11px;font-size:.74rem}#pod{max-height:calc(100% - 8px)}h1:before,h1:after{width:22px}h1{letter-spacing:.3em;padding:0;justify-content:center}}
 #ty{flex:2!important}
 .pill.soon{border:1px solid var(--blanco)}
+#lonuevo{display:inline-block;background:#fafafa;color:#0b0b0b;font-weight:800;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border-radius:99px;padding:6px 14px;margin-bottom:12px;text-shadow:none}#lonuevo[hidden]{display:none}
 </style></head><body>
 <div id="bg"></div><svg id="wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#fafafa" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div id="side" aria-hidden="true"></div><div id="dots"></div>
 <header class="glass"><div class="who"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174fb2042feef578fba98cd1d90" alt="Marlon Genovez"><div><h1>Marlon Genovez</h1><p>Cantautor · Cuenca, Ecuador</p></div></div>
 <nav aria-label="Secciones"><button class="pill" data-open="lib">Biblioteca</button><button class="pill soon" data-open="soon">Próximos estrenos</button><button class="pill" data-open="news">Noticias</button><button class="pill" data-open="support">Apoyar</button><button class="pill" data-open="donate">Donar</button><button class="pill" id="podbtn">Reproductor</button>
 <a class="pill yt" href="https://www.youtube.com/@marlongenovez?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a><a class="pill sp" href="https://open.spotify.com/artist/3tu4z1EBhk80AQRxhjUzwL" target="_blank" rel="noopener">Seguir</a></nav></header>
-<div id="now"><h2 id="ct"></h2><p id="cs"></p><button class="pill" id="cplay">Escuchar</button></div>
+<div id="now"><span id="lonuevo">★ Lo nuevo</span><h2 id="ct"></h2><p id="cs"></p><button class="pill" id="cplay">Escuchar</button></div>
 <section id="sheet" class="glass off" role="dialog" aria-labelledby="stitle"><div id="head"><h2 id="stitle"></h2><button class="pill" id="close">Cerrar</button></div><div id="body"></div></section>
 <aside id="pod" class="glass" aria-label="Reproductor" hidden>
 <div id="drag"><span id="pname">Marlon Genovez</span><button class="pill" id="hide">Ocultar</button></div>
@@ -121,7 +122,7 @@ function openAlbum(k,auto){select(k);closeSheet();showPod();window.flow&&window.
 function go(d){const n=ALB[alb].songs.length;idx=(idx+d+n)%n;if(!has(ALB[alb].songs[idx],src))src=src==='y'?'s':'y';play()}
 function toggle(){if(!playing||playing.alb!==alb||playing.idx!==idx||playing.src!==src)return play();
  if(src==='y'){if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()}else sp&&sp.togglePlay()}
-window.center=i=>{const a=ALB[KEYS[i]];$('#ct').textContent=a.n;$('#cs').textContent=a.k;$('#side').textContent=a.k;[...$('#dots').children].forEach((d,j)=>d.setAttribute('aria-current',j===i));$('#cplay').onclick=()=>openAlbum(KEYS[i],true)};
+window.center=i=>{const a=ALB[KEYS[i]];$('#lonuevo').hidden=KEYS[i]!=='nuevo';$('#ct').textContent=a.n;$('#cs').textContent=a.k;$('#side').textContent=a.k;[...$('#dots').children].forEach((d,j)=>d.setAttribute('aria-current',j===i));$('#cplay').onclick=()=>openAlbum(KEYS[i],true)};
 /* paneles */
 const NEWS=[
 ['23 dic 2026','Miembro Asociado 2027 de la Academia Latina de la Grabación','Marlon fue aceptado en la casa de los Latin GRAMMY. «Este logro también es de ustedes», dice a quienes escuchan y comparten su música.'],
@@ -156,7 +157,7 @@ bar.onpointerup=()=>dg=null;
 addEventListener('resize',()=>pod.removeAttribute('style'));
 $('#dots').innerHTML=KEYS.map((k,i)=>`<button data-d="${i}" aria-label="${ALB[k].n}"></button>`).join('');
 $('#dots').onclick=e=>{const d=e.target.closest('[data-d]');if(d){window.flow&&window.flow(+d.dataset.d);center(+d.dataset.d)}};
-select('salao');center(1);
+select('nuevo');center(0);
 const wp=$('#wave path'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function w(t){const on=!$('#pod').hidden&&playing,A=calm?0:on?22:5;let d='M0 30';for(let x=0;x<=1000;x+=8){const e=Math.sin(Math.PI*x/1000)**2;d+=' L'+x+' '+(30+e*A*Math.sin(x*.05+t/230)*Math.sin(x*.013-t/700)).toFixed(1)}wp.setAttribute('d',d);requestAnimationFrame(w)})(0);
 </script>
@@ -196,7 +197,7 @@ const panel=new THREE.Group();S.add(panel);
 const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:.9});const face=new THREE.Mesh(new THREE.PlaneGeometry(2.7,2.7),mat);panel.add(face);
 const frame=new THREE.Mesh(new THREE.PlaneGeometry(4.1,3.2),new THREE.MeshBasicMaterial({color:0xfafafa,transparent:true,opacity:.1,depthWrite:false}));frame.position.z=-.45;panel.add(frame);
 const edge=new THREE.LineSegments(new THREE.EdgesGeometry(frame.geometry),new THREE.LineBasicMaterial({color:0xfafafa,transparent:true,opacity:.35}));edge.position.z=-.45;panel.add(edge);
-let cur=1,prev=1,t0=-9,last=0,W,H,mx=0,my=0,down=null,T=0;
+let cur=0,prev=0,t0=-9,last=8000,W,H,mx=0,my=0,down=null,T=0;
 function apply(){U.A.value=tx[prev].t;U.aa.value=tx[prev].a;U.B.value=tx[cur].t;U.ab.value=tx[cur].a;if(U.p.value>.5){mat.map=tx[cur].t;mat.needsUpdate=true}}
 function goTo(i){i=(i+N)%N;last=performance.now();if(i===cur)return;prev=cur;cur=i;t0=performance.now();U.p.value=0;apply();center(cur)}
 window.flow=goTo;
