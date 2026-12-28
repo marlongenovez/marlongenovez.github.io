@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marlon Genovez · Música</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<meta name="description" content="La música de Marlon Genovez: álbumes, videos y noticias. Escúchala aquí mismo.">
+<meta property="og:title" content="Marlon Genovez · Música"><meta property="og:image" content="https://i.ytimg.com/vi/tP-_7OIlmdo/maxresdefault.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#08080d;color:#fff;font:14px/1.45 system-ui,-apple-system,sans-serif}
+#bg{position:fixed;inset:0;background:radial-gradient(circle at 40% 45%,#232338,#08080d 70%)}canvas{display:block;touch-action:none}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:99px;font-weight:700;font-size:.8rem;background:#ffffff1f;white-space:nowrap}.pill:hover{filter:brightness(1.2)}.yt{background:#e5251f}.sp{background:#1ed760;color:#05140a}
+header{position:fixed;z-index:3;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-radius:24px;padding:10px 14px}
+.who{display:flex;gap:10px;align-items:center}.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#333}h1{font-size:1.15rem}.who p{font-size:.72rem;opacity:.7}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+#now{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;z-index:2;pointer-events:none;padding:0 12px}#now h2{font-size:1.4rem}#now p{opacity:.7;margin-bottom:8px}#now button{pointer-events:auto}
+@media(min-width:801px){#now{right:340px}}
+#sheet{position:fixed;z-index:4;left:10px;top:88px;bottom:10px;width:min(440px,calc(100% - 20px));border-radius:28px;display:flex;flex-direction:column;background-color:rgba(16,16,28,.72);transition:transform .4s,visibility .4s}
+#sheet.off{transform:translateX(-115%);visibility:hidden}
+#head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;touch-action:none}#head h2{font-size:1.2rem}
+#body{overflow-y:auto;padding:0 14px 18px;overscroll-behavior:contain}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.alb{text-align:left;background:#ffffff10;border-radius:16px;padding:10px}.alb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:#333}.alb b{display:block}.alb small{opacity:.65}
+.news{background:#ffffff12;border-radius:18px;padding:14px;margin-bottom:10px}.news time{font-size:.7rem;opacity:.65;text-transform:uppercase}.news h3{font-size:1rem;margin:4px 0}
+.col{display:grid;gap:8px}.col .pill{padding:12px}
+#pod{position:fixed;z-index:6;right:12px;top:88px;width:290px;border-radius:38px;padding:12px 14px 14px;background:linear-gradient(160deg,rgba(235,238,248,.34),rgba(120,125,150,.2));max-height:calc(100% - 96px);display:flex;flex-direction:column}
+#pod[hidden]{display:none}
+#drag{display:flex;justify-content:space-between;align-items:center;cursor:grab;touch-action:none;padding:0 6px 8px;font-weight:700;font-size:.8rem}
+#screen{background:#06060a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0;flex:0 1 auto;border:2px solid #000}
+#view{height:200px;flex:none;position:relative}#view>div,#view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#art{background-size:cover;background-position:center}
+#spwrap{height:80px;flex:none;display:none}#spwrap iframe{display:block}
+#tabs{display:flex;flex:none}#tabs button{flex:1;padding:6px;font-size:.75rem;font-weight:700;background:#17171f}#tabs button[aria-pressed=true]{background:#2d6cff}#tabs button:disabled{opacity:.3;cursor:default}
+#list{overflow-y:auto;height:128px;min-height:56px;flex:0 1 auto}
+.tr{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:5px 8px;border-bottom:1px solid #ffffff12}.tr img{width:32px;height:32px;border-radius:5px;object-fit:cover;background:#333}.tr[aria-current=true]{background:#2d6cff}
+#wheel{width:164px;height:164px;flex:none;border-radius:50%;margin:10px auto 8px;background:linear-gradient(160deg,#fff,#cfd2dc);color:#333;position:relative;font-weight:800;font-size:.78rem}
+#wheel button{position:absolute;padding:12px}#wm{top:0;left:50%;transform:translateX(-50%)}#wp{left:2px;top:50%;transform:translateY(-50%)}#wn{right:2px;top:50%;transform:translateY(-50%)}#wt{bottom:0;left:50%;transform:translateX(-50%)}
+#wc{left:52px;top:52px;width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#b9bdca,#eef0f5);box-shadow:inset 0 2px 5px #0004}
+#act{display:flex;gap:6px;justify-content:center;flex:none}#act .pill{padding:7px 10px;font-size:.72rem}
+@media(max-width:800px){
+#pod{left:50%;right:auto;transform:translateX(-50%);top:auto;bottom:6px;width:min(320px,calc(100% - 12px));max-height:calc(100% - 12px)}
+#sheet{left:0;width:100%;top:auto;bottom:0;height:72%;border-radius:28px 28px 0 0}#sheet.off{transform:translateY(110%)}
+.who p{display:none}}
+@media(max-height:720px){#wheel{width:136px;height:136px;margin:6px auto}#wc{left:42px;top:42px;width:52px;height:52px}#wheel button{padding:8px}#pod{top:auto;bottom:6px}}
+
+:root{--negro:#0B0B0B;--carbon:#3A3A3A;--grafito:#707070;--plata:#B5B5B5;--blanco:#FAFAFA}
+html,body{background:var(--negro);color:var(--blanco)}
+#bg{background:radial-gradient(circle at 40% 42%,#4f4f4f,#0b0b0b 68%)}
+h1,h2,#now h2{font-family:'Archivo Black','Arial Black',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.who p{font-family:Caveat,cursive;font-size:1.05rem;opacity:1;color:var(--plata)}
+.glass{background:linear-gradient(150deg,rgba(250,250,250,.14),rgba(250,250,250,.04));border-color:rgba(250,250,250,.2)}
+#sheet{background-color:rgba(11,11,11,.76)}
+.who img{filter:grayscale(1)}
+.pill{background:rgba(250,250,250,.12);border:1px solid rgba(250,250,250,.22)}
+.pill.yt{background:var(--blanco);color:var(--negro)}.pill.sp{background:var(--plata);color:var(--negro)}
+#pod{background:linear-gradient(160deg,rgba(181,181,181,.36),rgba(58,58,58,.4))}
+#tabs button{background:#1c1c1c}#tabs button[aria-pressed=true],.tr[aria-current=true]{background:var(--blanco);color:var(--negro)}
+#wheel{background:linear-gradient(160deg,var(--blanco),var(--plata));color:var(--carbon)}#wc{background:linear-gradient(160deg,var(--plata),var(--blanco))}
+
+header.glass{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:center;pointer-events:none;top:calc(14px + env(safe-area-inset-top))}
+header>*{pointer-events:auto}.who{width:100%;justify-content:center;pointer-events:none}.who img,.who p{display:none}
+h1{font-size:clamp(.95rem,3.6vw,1.4rem);letter-spacing:.55em;padding-left:.55em;display:flex;align-items:center;gap:14px;white-space:nowrap}
+h1:before,h1:after{content:"";width:min(120px,6vw);height:1px;background:#fafafa88}
+nav{justify-content:center;width:auto}nav .pill{background:rgba(11,11,11,.35);font-weight:600;letter-spacing:.08em}nav .pill.yt{background:#fafafa;color:#0b0b0b}nav .pill.sp{background:#b5b5b5;color:#0b0b0b}
+#now{left:5vw;right:auto;text-align:left;bottom:calc(64px + env(safe-area-inset-bottom));padding:0;max-width:min(92vw,900px);text-shadow:0 4px 30px #000}
+#now h2{font-size:clamp(2.2rem,8.5vw,3.6rem);line-height:.95}
+@media(min-width:801px){#now{max-width:31vw}#now h2{font-size:clamp(1.8rem,min(4.2vw,9vh),4.6rem)}}#now p{display:none}#now button{margin-top:16px;letter-spacing:.2em;text-transform:uppercase;padding:11px 26px}
+#side{position:fixed;right:22px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:2;pointer-events:none;font:600 2rem Caveat,cursive;letter-spacing:.12em;text-shadow:0 2px 14px #000}
+#wave{position:fixed;left:0;top:64%;width:100%;height:60px;margin-top:-30px;z-index:1;pointer-events:none;opacity:.7}
+#dots{position:fixed;left:5vw;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:6px}#dots button{width:26px;height:26px;display:grid;place-items:center}#dots button:after{content:"";width:8px;height:8px;border-radius:50%;background:#fafafa55}#dots button[aria-current=true]:after{background:#fafafa;box-shadow:0 0 0 3px #fafafa33}
+body:has(#pod:not([hidden])) #side{right:330px}
+@media(max-width:800px){#side{right:8px;top:36%;font-size:1.5rem}body:has(#pod:not([hidden])) #side{display:none}nav{width:100%;justify-content:center;flex-wrap:wrap}nav .pill{padding:6px 11px;font-size:.74rem}#pod{max-height:calc(100% - 8px)}h1:before,h1:after{width:22px}h1{letter-spacing:.3em;padding:0;justify-content:center}}
+#ty{flex:2!important}
+.pill.soon{border:1px solid var(--blanco)}
+</style></head><body>
+<div id="bg"></div><svg id="wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#fafafa" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div id="side" aria-hidden="true"></div><div id="dots"></div>
+<header class="glass"><div class="who"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174fb2042feef578fba98cd1d90" alt="Marlon Genovez"><div><h1>Marlon Genovez</h1><p>Cantautor · Cuenca, Ecuador</p></div></div>
+<nav aria-label="Secciones"><button class="pill" data-open="lib">Biblioteca</button><button class="pill soon" data-open="soon">Próximos estrenos</button><button class="pill" data-open="news">Noticias</button><button class="pill" data-open="support">Apoyar</button><button class="pill" data-open="donate">Donar</button><button class="pill" id="podbtn">Reproductor</button>
+<a class="pill yt" href="https://www.youtube.com/@marlongenovez?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a><a class="pill sp" href="https://open.spotify.com/artist/3tu4z1EBhk80AQRxhjUzwL" target="_blank" rel="noopener">Seguir</a></nav></header>
+<div id="now"><h2 id="ct"></h2><p id="cs"></p><button class="pill" id="cplay">Escuchar</button></div>
+<section id="sheet" class="glass off" role="dialog" aria-labelledby="stitle"><div id="head"><h2 id="stitle"></h2><button class="pill" id="close">Cerrar</button></div><div id="body"></div></section>
+<aside id="pod" class="glass" aria-label="Reproductor" hidden>
+<div id="drag"><span id="pname">Marlon Genovez</span><button class="pill" id="hide">Ocultar</button></div>
+<div id="screen"><div id="view"><div id="art"></div><div id="ytbox" hidden><div id="ytp"></div></div></div><div id="spwrap"><div id="spp"></div></div>
+<div id="tabs"><button id="ty" aria-pressed="true">YouTube</button><button id="ts" aria-pressed="false">Spotify</button></div><div id="list"></div></div>
+<div id="wheel"><button id="wm">MENU</button><button id="wp" aria-label="Anterior">|◀◀</button><button id="wn" aria-label="Siguiente">▶▶|</button><button id="wt" aria-label="Reproducir o pausar">▶ ||</button><button id="wc" aria-label="Reproducir"></button></div>
+<div id="act"></div></aside>
+<script>
+const ALB={"nuevo": {"n": "A Partir de Mañana", "k": "Sencillo · 2026", "c": "#3A3A3A", "sp": "album/1atMUFM29fzM5LtyVQBOwA", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c38247fdfb2ce14037eeac1e", "songs": [{"t": "A Partir de Mañana", "y": "tP-_7OIlmdo", "s": "4wuNeoDpddKpt2t1cHqDaG"}], "yl": "OLAK5uy_kgu6oiG34VvZfy9NQGUQliIN67mP_y6B4"}, "salao": {"n": "Salao Yo", "k": "EP · 2026", "c": "#3A3A3A", "sp": "album/0rVwGmZjjPBYl0CRBt2H3S", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b975073847de7eaa8a786240", "songs": [{"t": "Salao Yo", "y": "WSC8TuRLPMw", "s": "1qq1XJpfBulM4ybncT9Ypi"}, {"t": "Piedra en el Camino", "y": "GQRDqITW-6o", "s": "2FFmjLYGygES90GlmUY7T1"}, {"t": "Por Todo el Mundo PTEM", "y": "lf4FfIy6FmA", "s": "7yKy4jJZaYXCwCizZxicVo"}, {"t": "Parranda (Matraca)", "y": "0iOjU22dymg", "s": "18iDzMrq0l5nwWOtOrj0EU"}, {"t": "Siempre", "y": "5-9eJamxjRc", "s": "6lOdQVjVCHReYH9BqPhMz5"}, {"t": "Esposa", "y": "IQ4yCMVCn00", "s": "2TF39pHQoK6OEgq2wlqERa"}], "yl": "OLAK5uy_kE17BATUqaqWBM402mZAkci1jst2d3x8s"}, "aroma": {"n": "Con Aroma a Sándalo", "k": "Álbum · 2026", "c": "#3A3A3A", "sp": "album/0qehztYw1YPpgwUTts80zH", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0266ff41fb2dd37686cdcacd94", "songs": [{"t": "Tal Parece", "y": "qzu-wz9UWG4", "s": "7ny7q0fYa9qpL7OKRgTNFT"}, {"t": "Qué Bonita Noche para Bailar", "y": "xMXUdhAgKuQ", "s": "2dnNcHSveVdxhHn8Sfglkq"}, {"t": "Dime Qué Pasó", "y": "fXHOEf7YU2E", "s": "6UahoErOg0EaGfppMziszF"}, {"t": "El Amor de Tu Vida", "y": "FLF8jEgqGrY", "s": "77vGTghB1X31bi1klXo6xM"}, {"t": "Aún Me Acuerdo", "y": "F4T4w7vXMbk", "s": "4lCUor3pAKnye36vfm7SD2"}, {"t": "Decirte Cuánto Te Quiero", "y": "P1LU_aRWGec", "s": "0IClGtrye8uwpFu6VFVLmL"}, {"t": "Cómo Dolía un Segundo", "y": "J4Mv_aJVWMc", "s": "5WxDiOm3mwYhygShrQBwHL"}, {"t": "Me Cansé de Ti", "y": "Bi4qSkiMm-c", "s": "3QegUP0K3EvO0stmAIfM7h"}, {"t": "Déjame Llorar", "y": "bAq1EcwltFM", "s": "4TCbkLYKpLFu8XLOdePnue"}, {"t": "Pedacito de Canción", "y": "l6-_kGy9B9M", "s": "6veMPRbGpwOFwDeniYKUmA"}], "yl": "OLAK5uy_kBp42UDkKnrhDxf5P632lcj0TZrMWN8Os"}, "intermitente": {"n": "Intermitente", "k": "Álbum", "c": "#3A3A3A", "sp": "album/0mCOZl3Mg98xZIb0h7UO7w", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d9e0027e6dd47580f6767bd5", "songs": [{"t": "A Veces Quiero", "y": "gvCXlkRzWNk", "s": "2rx0ZpFh4Q0rqNpxahlOoe"}, {"t": "Aquí Me Tienes", "y": "nxRGkdhNxJg", "s": "07hLriEk6qWyQUZ3GYJTE3"}, {"t": "El Rey del Universo", "y": "F4CfN8v491s", "s": "6Jvc2Hlmd6d0ZpbNYwOXBm"}, {"t": "Fuego", "y": "r19WkG4rQM4", "s": "3lfhiC4ZxPq4uAkVO9B0Dj"}, {"t": "Intermitente", "y": "4-wUxbyDQL0", "s": "15giySFvMfkQWHV98xZD49"}, {"t": "Pensé que te me irías", "y": "Ai5DECms-Lo", "s": "1d1slrx9FTfEdi9rNZ19At"}, {"t": "Quizás Porque", "y": "969xIQlX2zM", "s": "3FmJ6GO4Jnln9UMn2TWto2"}, {"t": "Si la Vez", "y": "rF-bqCvhnsc", "s": "6hm8D6QURoau9qyO6Qy5vp"}, {"t": "Úsame", "y": "zNL9r4MBKlI", "s": "6IkSF6LuA6yvbI1iR68E2V"}, {"t": "Un Camino para Mí", "y": "adP5OFBLTGw", "s": "62nueGsP92dz40IFA75CPM"}], "yl": "OLAK5uy_kj4FJx7C3_2dyqbOTIUKbWgdSrklmTfQc"}, "pellizcarme": {"n": "Podrías Pellizcarme", "k": "Álbum", "c": "#3A3A3A", "sp": "album/5vPKjeJhliYNB13f7Myfiw", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e0958b4ff3825bd0a6ebcab4", "songs": [{"t": "Patético Fantasma", "y": "P3NjmSIy7Ks", "s": "1FRn2OvKKznsaqKZTRlQNv"}, {"t": "Podrías Pellizcarme", "y": "JHy8PGVMyY0", "s": "47Fw8GTh4DsLdDyFkwbEsT"}, {"t": "Te Propongo Algo Mejor", "y": "1d--4GLhASU", "s": "09cSjr648DCPG3eIITcjwO"}, {"t": "Contigo", "y": "2Y2Jvg8PzdQ", "s": "0tQ3JLm5d5ggu2D2v9YxPc"}, {"t": "Si Me Mira", "y": "L4G7FHM9zpA", "s": "34v6EHLQpERFC0hUDTRGGh"}, {"t": "Sangre Encendida", "y": "NoPUqH-AnFk", "s": "0TuIKgyer8GuiGRDMhrQnI"}, {"t": "Hasta la Muerte", "y": "32auJFChM0Y", "s": "2reyf2tRjaFr0ydK58KQzz"}, {"t": "Vuelve", "y": "vY5rwpCF4E8", "s": "0ESCofNItoqx0mXkegSRpJ"}, {"t": "No Es el Final", "y": "xJayBYYhDAE", "s": "6zReSkQwDp3EJ6TCNSjEsb"}, {"t": "Solo una Vez", "y": "RiBs3tiU1io", "s": "0otsblTP3yeYXkeBEsgHl0"}, {"t": "Por Favor No", "y": "ZYfPUdsoVvo", "s": "58YfdmWtL5PhEIJlHEZ9rv"}, {"t": "Hermosa Niña (en vivo)", "y": "9_K9GUABaow", "s": "6CPJWAll50pjKoY8P2CpcV"}, {"t": "Déjame Llorar (acústico)", "y": "1US9f20RmWk", "s": "1nic1twOlKuQT5CWkHT9le"}], "yl": "OLAK5uy_mw-ks7rKJMhdgroweExv0BgzSoqKTofuo"}, "regreso": {"n": "De Regreso", "k": "Álbum", "c": "#3A3A3A", "sp": "album/6f3l3nZl5mFwMz4LzP8P8K", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0290ed48e9777db9795b28c53d", "songs": [{"t": "Corazón de Caramelo", "y": "sPIcHxcvY1I", "s": "5tUw7MVpIEM1YGDzu9rSvz"}, {"t": "Ecuador, Jodido por Todo Lado", "y": "KENAAAfuaJ8", "s": "0bJz5QBesPfPufHtPTOYFm"}, {"t": "Te Vuelvo a Elegir", "y": "SJpqGwLYxDY", "s": "5Tv3pzZZy6BYursGm8OjOJ"}, {"t": "Tómame en Serio", "y": "4lHfFXrgrWg", "s": "6GfBAzrgqx5pa2qzFVruiN"}, {"t": "Vámonos a Volar", "y": "rq2EaLZCZZA", "s": "1OHltbSnJ7UBDhx3MVWMGD"}, {"t": "Te Miraba Desde Lejos", "y": "VRgAzOfLp_k", "s": "1p3y5Wi2oUfpozNyWs29pQ"}, {"t": "Gracias por Largarte de Aquí", "y": "lljb-MwvKPE", "s": "6jqFdO38WiCe2s8TimJqlp"}, {"t": "Te Compré una Promesa", "y": "YutzRgwaI0w", "s": "7GpOaVD7MbPdsMKW0W9rja"}, {"t": "Nos Queda Poco Tiempo", "y": "cqcw2CLHF50", "s": "68peRS14YrKfPdcY5I38UI"}, {"t": "Que Te Vaya Bien", "y": "cQzCSBwS_v0", "s": "42hQ1YFVJ1i7zKlgKM410D"}], "yl": "OLAK5uy_k-DoRiDgEt6__og46topDRmZavUIlcEVE"}, "top": {"n": "Los más vistos", "k": "Favoritos del canal", "c": "#3A3A3A", "cov": "https://i.ytimg.com/vi/2lFLsN-NFxs/hqdefault.jpg", "songs": [{"t": "Caruso (en español)", "y": "2lFLsN-NFxs", "s": ""}, {"t": "Sozinho (español)", "y": "_RDdBBG4iSc", "s": ""}, {"t": "Los Pollitos Dicen (versión pasillo)", "y": "yVVp9JTNz_I", "s": ""}, {"t": "Tanto Tiempo, feat. Pablo Noboa", "y": "3dd9Rb2hV24", "s": ""}, {"t": "Te Amo", "y": "FfKvkZitQS8", "s": ""}]}, "oratorio": {"n": "Mi Paso por el Oratorio", "k": "Álbum · 2026", "c": "#3A3A3A", "sp": "album/2oZYe95JUzbsRvd0uQ9p3Y", "cov": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ff0b403cf05605a6bf97c33d", "songs": [{"t": "Don Bosco Vive Aquí", "y": "IJee-Ak9hg8", "s": "61vnQVu4asj7Tzsp0uqYIC"}, {"t": "Viva la Gente", "y": "b54rhnYBHMs", "s": "1KbYmzPFkoxNTaCZCKx5es"}, {"t": "Loado Seas Mi Señor (Laudato Si)", "y": "OIVAI9X0ih8", "s": "4tOWVv8ITLqKVYkij1RQyI"}, {"t": "Te Ofrecemos Nuestra Juventud", "y": "GKM_uHSBnsQ", "s": "3VFzwCoHT7ywJlL07H9z3h"}, {"t": "Bendeciré", "y": "YfgYA1vPG1M", "s": "6X2EriViOwEwhV5n2FCMQi"}, {"t": "Cristo Tienes Que Venir", "y": "rKwIP8dDpsc", "s": "6dhTsrfBDJ5yKDweQrcSSa"}, {"t": "Yo Canto Amor", "y": "imgeofesy1E", "s": "1xMyVFChCadmA9OHp5WCJP"}, {"t": "Oh Madre Mía (María Auxiliadora)", "y": "1IqeaKAzrI8", "s": "14voFSK3uEFM6Drz9ngCGm"}, {"t": "Una Vez Más Rezaré", "y": "O8h_dQtJcdk", "s": "0r3fxaX9yXzzLuLukVuJ5u"}], "yl": "OLAK5uy_ldwNLxRNxzhVwNTep83VKgBU-Ae0-vUPw"}},KEYS=Object.keys(ALB),SP="https://open.spotify.com/",CH="https://www.youtube.com/@marlongenovez";
+const $=s=>document.querySelector(s);
+const link=(h,c,t)=>`<a class="pill ${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
+let alb='nuevo',idx=0,src='y',playing=null;
+/* reproductores oficiales */
+let yt=null,ytOK=false,ytWant=null,spAPI=null,sp=null,spWant=null,spPaused=true;
+window.onYouTubeIframeAPIReady=()=>{ytOK=true;if(ytWant){const v=ytWant;ytWant=null;playYT(v)}};
+window.onSpotifyIframeApiReady=a=>{spAPI=a;if(spWant){const v=spWant;spWant=null;playSP(v)}};
+function playYT(v){if(!ytOK){ytWant=v;return}
+ if(yt&&yt.loadVideoById){yt.loadVideoById(v);return}
+ if(yt){ytWant=v;return}
+ yt=new YT.Player('ytp',{width:'100%',height:'100%',videoId:v,playerVars:{autoplay:1,playsinline:1,rel:0},events:{onReady:e=>{if(ytWant){e.target.loadVideoById(ytWant);ytWant=null}else e.target.playVideo()},onStateChange:e=>{if(e.data===0){if(idx===ALB[alb].songs.length-1){const k=KEYS[(KEYS.indexOf(alb)+1)%KEYS.length];select(k);window.flow&&window.flow(KEYS.indexOf(k));play()}else go(1)}}}})}
+function playSP(id){if(!spAPI){spWant=id;return}const uri='spotify:track:'+id;
+ if(sp){sp.loadUri(uri);sp.play();return}
+ spAPI.createController($('#spp'),{uri,width:'100%',height:80},c=>{sp=c;c.addListener('playback_update',e=>spPaused=e.data.isPaused);c.addListener('ready',()=>c.play())})}
+function stopYT(){ytWant=null;yt&&yt.pauseVideo&&yt.pauseVideo()}
+function stopSP(){spWant=null;sp&&sp.pause()}
+function has(s,k){return !!s[k]}
+function play(){const s=ALB[alb].songs[idx];if(!has(s,src))src=src==='y'?'s':'y';playing={alb,idx,src};
+ if(src==='y'){stopSP();$('#spwrap').style.display='none';$('#ytbox').hidden=false;playYT(s.y)}
+ else{stopYT();$('#ytbox').hidden=true;$('#spwrap').style.display='block';playSP(s.s)}
+ draw()}
+function draw(){const a=ALB[alb],s=a.songs[idx];
+ $('#pname').textContent=a.n;$('#art').style.backgroundImage=`url("${a.cov}")`;
+ $('#list').innerHTML=a.songs.map((x,i)=>`<button class="tr" data-t="${i}" aria-current="${i===idx}"><img src="${x.y&&alb==='top'?`https://i.ytimg.com/vi/${x.y}/default.jpg`:a.cov}" alt=""><span>${x.t}</span></button>`).join('');
+ const c=$('#list').children[idx];c&&($('#list').scrollTop=c.offsetTop-$('#list').offsetTop-40);
+ $('#ty').setAttribute('aria-pressed',src==='y');$('#ts').setAttribute('aria-pressed',src==='s');$('#ty').disabled=!s.y;$('#ts').disabled=!s.s;
+ $('#act').innerHTML=(s.y?link('https://www.youtube.com/watch?v='+s.y+(a.yl?'&list='+a.yl:''),'yt','Ver y dar like'):'')+(s.s?link(SP+'track/'+s.s,'sp','Guardar'):'')+link(CH+'?sub_confirmation=1','','Suscribirme')}
+function select(k){alb=k;idx=0;src=ALB[k].songs[0].y?'y':'s';draw()}
+function showPod(){$('#pod').hidden=false;if(innerWidth<801){closeSheet();$('#now').hidden=true}}
+function hidePod(){$('#pod').hidden=true;$('#now').hidden=false;stopYT()}
+function openAlbum(k,auto){select(k);closeSheet();showPod();window.flow&&window.flow(KEYS.indexOf(k));if(auto)play()}
+function go(d){const n=ALB[alb].songs.length;idx=(idx+d+n)%n;if(!has(ALB[alb].songs[idx],src))src=src==='y'?'s':'y';play()}
+function toggle(){if(!playing||playing.alb!==alb||playing.idx!==idx||playing.src!==src)return play();
+ if(src==='y'){if(yt&&yt.getPlayerState)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()}else sp&&sp.togglePlay()}
+window.center=i=>{const a=ALB[KEYS[i]];$('#ct').textContent=a.n;$('#cs').textContent=a.k;$('#side').textContent=a.k;[...$('#dots').children].forEach((d,j)=>d.setAttribute('aria-current',j===i));$('#cplay').onclick=()=>openAlbum(KEYS[i],true)};
+/* paneles */
+const NEWS=[
+['23 dic 2026','Miembro Asociado 2027 de la Academia Latina de la Grabación','Marlon fue aceptado en la casa de los Latin GRAMMY. «Este logro también es de ustedes», dice a quienes escuchan y comparten su música.'],
+['22 dic 2026','«¡Orgullo local!»','RED Informativa destaca el ingreso del cantautor cuencano a la Academia Latina, junto al estreno de su nuevo sencillo.'],
+['18 dic 2026','Estreno: A Partir de Mañana','La nueva cumbia de despecho, ya en YouTube, Spotify, Apple Music y todas las plataformas.'],
+['5 nov 2026','Salao Yo, en la prensa','RED Informativa presenta las seis canciones de la producción Salao Yo.'],
+['7 oct 2026','Doctor Honoris Causa','Título otorgado por la Universidad Gestalt de México y su Claustro Mitad del Mundo. Marlon lo dedicó a su familia.']];
+let sec=null;const SECS=['lib','news','support','donate','soon'];
+function openSheet(id){sec=id;$('#sheet').classList.remove('off');if(innerWidth<801&&!$('#pod').hidden)hidePod();
+ $('#stitle').textContent={lib:'Biblioteca',news:'Noticias',support:'Apoyar',donate:'Donar',soon:'Próximos estrenos'}[id];
+ $('#body').innerHTML=id==='lib'?'<div class="grid">'+KEYS.map(k=>`<button class="alb" data-a="${k}"><img src="${ALB[k].cov}" alt=""><b>${ALB[k].n}</b><small>${ALB[k].k}</small></button>`).join('')+'</div>'
+ :id==='soon'?'<div class="news"><time>Muy pronto</time><h3>Truco o Trato</h3><p>El nuevo lanzamiento de Marlon Genovez viene en camino. Suscríbete y síguelo para no perdértelo.</p></div><div class="col">'+link(CH+'?sub_confirmation=1','yt','Avísame en YouTube')+link(SP+'artist/3tu4z1EBhk80AQRxhjUzwL','sp','Seguir en Spotify')+'</div>'
+ :id==='donate'?'<div class="news"><h3>Invítame un café</h3><p>Si te gusta esta música, apóyala con un café para las próximas canciones. El pago se hace en PayPal.</p></div><div class="col">'+[['1USD','Un café · $1'],['3USD','Café y pan · $3'],['5USD','Café para la banda · $5']].map(([m,t])=>link('https://paypal.me/marlongenovez/'+m,'yt',t)).join('')+link('https://paypal.me/marlongenovez','','Otro valor')+'</div>'
+ :id==='news'?NEWS.map(n=>`<article class="news"><time>${n[0]}</time><h3>${n[1]}</h3><p>${n[2]}</p></article>`).join('')
+ :'<div class="col">'+[[CH+'?sub_confirmation=1','yt','Suscribirme en YouTube'],['https://www.youtube.com/watch?v=tP-_7OIlmdo','yt','Dar like al estreno'],[SP+'artist/3tu4z1EBhk80AQRxhjUzwL','sp','Seguir en Spotify'],[SP+'playlist/4nSDmmhfRjPrZJFaI0aDPS','sp','Guardar la playlist «Cumbias de despecho»'],['https://music.apple.com/us/artist/marlon-genovez/1701019785','','Apple Music'],['https://www.instagram.com/marlongenovez/','','Instagram'],['https://www.tiktok.com/@marlongenovez','','TikTok'],['https://www.facebook.com/marlongenovezoficial','','Facebook'],['https://x.com/MarlonGenovez','','X']].map(l=>link(...l)).join('')+'</div>';
+ $('#body').scrollTop=0}
+function closeSheet(){sec=null;$('#sheet').classList.add('off')}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),a=e.target.closest('[data-a]'),t=e.target.closest('[data-t]');
+ if(o)openSheet(o.dataset.open);if(a)openAlbum(a.dataset.a,false);if(t){idx=+t.dataset.t;play()}});
+$('#close').onclick=closeSheet;$('#hide').onclick=hidePod;$('#podbtn').onclick=()=>$('#pod').hidden?showPod():hidePod();
+$('#wp').onclick=()=>go(-1);$('#wn').onclick=()=>go(1);$('#wt').onclick=toggle;$('#wc').onclick=toggle;$('#wm').onclick=()=>openSheet('lib');
+$('#act').addEventListener('click',e=>{if(e.target.closest('a.yt')&&yt&&yt.pauseVideo)yt.pauseVideo()});$('#ty').onclick=()=>{src='y';play()};$('#ts').onclick=()=>{src='s';play()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+let sw;$('#sheet').addEventListener('touchstart',e=>sw=[e.touches[0].clientX,e.touches[0].clientY,!!e.target.closest('#head')],{passive:true});
+$('#sheet').addEventListener('touchend',e=>{if(!sw)return;const dx=e.changedTouches[0].clientX-sw[0],dy=e.changedTouches[0].clientY-sw[1];
+ if(sw[2]&&dy>60)closeSheet();else if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)openSheet(SECS[(SECS.indexOf(sec)+(dx<0?1:3))%4])},{passive:true});
+/* iPod flotante: arrastrar */
+let dg;const pod=$('#pod'),bar=$('#drag');
+bar.onpointerdown=e=>{if(e.target.closest('button')||innerWidth<801)return;const r=pod.getBoundingClientRect();dg=[e.clientX-r.left,e.clientY-r.top];bar.setPointerCapture(e.pointerId)};
+bar.onpointermove=e=>{if(!dg)return;const r=pod.getBoundingClientRect();Object.assign(pod.style,{right:'auto',bottom:'auto',left:Math.max(0,Math.min(innerWidth-r.width,e.clientX-dg[0]))+'px',top:Math.max(0,Math.min(innerHeight-60,e.clientY-dg[1]))+'px'})};
+bar.onpointerup=()=>dg=null;
+addEventListener('resize',()=>pod.removeAttribute('style'));
+$('#dots').innerHTML=KEYS.map((k,i)=>`<button data-d="${i}" aria-label="${ALB[k].n}"></button>`).join('');
+$('#dots').onclick=e=>{const d=e.target.closest('[data-d]');if(d){window.flow&&window.flow(+d.dataset.d);center(+d.dataset.d)}};
+select('salao');center(1);
+const wp=$('#wave path'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function w(t){const on=!$('#pod').hidden&&playing,A=calm?0:on?22:5;let d='M0 30';for(let x=0;x<=1000;x+=8){const e=Math.sin(Math.PI*x/1000)**2;d+=' L'+x+' '+(30+e*A*Math.sin(x*.05+t/230)*Math.sin(x*.013-t/700)).toFixed(1)}wp.setAttribute('d',d);requestAnimationFrame(w)})(0);
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,N=KEYS.length;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.autoClear=false;document.getElementById('bg').appendChild(R.domElement);
+function hold(){const d=new THREE.DataTexture(new Uint8Array([58,58,58,255]),1,1);d.needsUpdate=true;return d}
+function load(url,set){const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{const t=new THREE.Texture(i);t.needsUpdate=true;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;set(t,i.width/i.height)};
+ i.onerror=()=>{if(url.includes('0000b273'))load(url.replace('0000b273','00001e02'),set)};i.src=url}
+const tx=KEYS.map(()=>({t:hold(),a:1}));KEYS.forEach((k,i)=>load(ALB[k].cov.replace('00001e02','0000b273'),(t,a)=>{tx[i]={t,a};apply()}));
+/* fondo: foto en blanco y negro que ondula como surcos de vinilo */
+const U={A:{value:null},B:{value:null},aa:{value:1},ab:{value:1},p:{value:1},t:{value:0},s:{value:1},m:{value:new THREE.Vector2(.5,.5)}};
+const bgS=new THREE.Scene(),ortho=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+bgS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}',
+fragmentShader:`uniform sampler2D A,B;uniform float aa,ab,p,t,s;uniform vec2 m;varying vec2 v;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 q){float r=0.,a=.5;for(int i=0;i<4;i++){r+=a*n(q);q*=2.03;a*=.5;}return r;}
+vec2 cov(vec2 u,float ia){vec2 c=u-.5;if(s>ia)c.y*=ia/s;else c.x*=s/ia;return c*.9+.5;}
+void main(){vec2 q=v*vec2(s,1.);float f=fb(q*2.2+t*.05),g=fb(q*2.2-t*.04+7.);
+vec2 d=q-m*vec2(s,1.);float r=length(d);vec2 rip=normalize(d+.0001)*sin(r*70.-t*2.5)*.006*exp(-r*3.);
+vec2 u=v+(vec2(f,g)-.5)*.09+rip;
+float k=smoothstep(0.,1.,clamp(p*1.8-fb(q*3.)*.8,0.,1.));
+vec3 a=texture2D(A,cov(u+vec2(k*.08,0.),aa)).rgb,b=texture2D(B,cov(u-vec2((1.-k)*.08,0.),ab)).rgb;
+float l=dot(mix(a,b,k),vec3(.299,.587,.114));
+l=mix(l,.78,smoothstep(.52,.82,fb(q*4.+vec2(t*.07,0.)))*.45);
+float fib=smoothstep(.035,0.,abs(fb(q*7.+vec2(g*3.,f*3.))-.5));l+=fib*.09;
+l=l*.72+(h(v*900.+fract(t))-.5)*.07;l*=1.-.55*pow(length(v-.5)*1.25,2.);
+gl_FragColor=vec4(vec3(l),1.);}`,depthTest:false,depthWrite:false})));
+/* panel flotante en 3D */
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,50);C.position.z=8;
+const panel=new THREE.Group();S.add(panel);
+const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:.9});const face=new THREE.Mesh(new THREE.PlaneGeometry(2.7,2.7),mat);panel.add(face);
+const frame=new THREE.Mesh(new THREE.PlaneGeometry(4.1,3.2),new THREE.MeshBasicMaterial({color:0xfafafa,transparent:true,opacity:.1,depthWrite:false}));frame.position.z=-.45;panel.add(frame);
+const edge=new THREE.LineSegments(new THREE.EdgesGeometry(frame.geometry),new THREE.LineBasicMaterial({color:0xfafafa,transparent:true,opacity:.35}));edge.position.z=-.45;panel.add(edge);
+let cur=1,prev=1,t0=-9,last=0,W,H,mx=0,my=0,down=null,T=0;
+function apply(){U.A.value=tx[prev].t;U.aa.value=tx[prev].a;U.B.value=tx[cur].t;U.ab.value=tx[cur].a;if(U.p.value>.5){mat.map=tx[cur].t;mat.needsUpdate=true}}
+function goTo(i){i=(i+N)%N;last=performance.now();if(i===cur)return;prev=cur;cur=i;t0=performance.now();U.p.value=0;apply();center(cur)}
+window.flow=goTo;
+function size(){W=innerWidth;H=innerHeight;R.setSize(W,H);U.s.value=W/H;C.aspect=W/H;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();apply();U.p.value=1;apply();
+const el=R.domElement,ray=new THREE.Raycaster(),v=new THREE.Vector2();
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;U.m.value.set(e.clientX/W,1-e.clientY/H)});
+el.onpointerdown=e=>{down={x:e.clientX,y:e.clientY}};
+el.onpointercancel=()=>down=null;
+el.onpointerup=e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down=null;
+ if(Math.abs(dx)>50){goTo(cur+(dx<0?1:-1));return}if(Math.hypot(dx,dy)>8)return;
+ v.set(e.clientX/W*2-1,-e.clientY/H*2+1);ray.setFromCamera(v,C);if(ray.intersectObject(face).length)openAlbum(KEYS[cur],true)};
+let wl=0;el.onwheel=e=>{if(performance.now()-wl<900)return;wl=performance.now();goTo(cur+Math.sign(e.deltaY))};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')goTo(cur+1);if(e.key==='ArrowLeft')goTo(cur-1)});
+R.setAnimationLoop(now=>{if(!calm)T=now/1000;U.t.value=T;
+ const was=U.p.value;U.p.value=Math.min(1,(now-t0)/(calm?1:1500));if(was<=.5&&U.p.value>.5)apply();
+ if(!calm&&!down&&document.getElementById('pod').hidden&&document.getElementById('sheet').classList.contains('off')&&now-last>7000)goTo(cur+1);
+ const wide=W/H>1,pod=!document.getElementById('pod').hidden&&W>800;
+ panel.position.x+=((pod?-.9:0)-panel.position.x)*.06;panel.position.y=(wide?.25:.45)+Math.sin(T*.8)*.05;
+ panel.scale.setScalar(Math.min(1,W/H*1.35)*(wide?1:.9));
+ panel.rotation.y+=(mx*.55+Math.sin(T*.4)*.08-panel.rotation.y)*.05;panel.rotation.x+=(my*.35-panel.rotation.x)*.05;
+ mat.opacity=.9*Math.abs(U.p.value*2-1);
+ R.clear();R.render(bgS,ortho);R.clearDepth();R.render(S,C)});
+window.__ready=true;
+</script></body></html>
